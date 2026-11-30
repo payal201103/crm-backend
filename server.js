@@ -2,7 +2,7 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
-const db = require("./app/config/db");
+const db = require("./app/db/config/config");
 
 const app = express();
 
@@ -18,7 +18,7 @@ app.get("/", (req, res) => {
   });
 });
 
-// Database test API
+// Database Test API
 app.get("/api/db-test", (req, res) => {
   db.query("SELECT 1 AS result", (err, results) => {
     if (err) {
@@ -28,7 +28,7 @@ app.get("/api/db-test", (req, res) => {
       });
     }
 
-    res.json({
+    res.status(200).json({
       success: true,
       message: "Database is working!",
       data: results,
@@ -36,7 +36,7 @@ app.get("/api/db-test", (req, res) => {
   });
 });
 
-// Start server
+// Start Server
 const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
