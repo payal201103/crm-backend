@@ -2,7 +2,7 @@ const express = require("express");
 const cors = require("cors");
 require("dotenv").config();
 
-const db = require("./app/db/config/config");
+const db = require("./config/config");
 
 const app = express();
 
